@@ -1,0 +1,21 @@
+The index lists every skill by the path of its SKILL.md. A directory without SKILL.md, such as a plugin, and an
+excluded skill need no entry; a skill's own validity is the skills rule's business.
+
+-- .agents-md.yaml --
+rules:
+  skills-index:
+    exclude: [.agents/skills/internal]
+-- AGENTS.md --
+| [good](.agents/skills/good/SKILL.md) |
+-- .agents/skills/good/SKILL.md --
+---
+name: good
+description: d
+---
+-- .agents/skills/unlisted/SKILL.md --
+no front matter
+-- .agents/skills/internal/SKILL.md --
+-- .agents/skills/plugin/.claude-plugin --
+{}
+-- want --
+AGENTS.md: does not list the skill unlisted (.agents/skills/unlisted/SKILL.md) (skills-index)

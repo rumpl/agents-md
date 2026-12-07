@@ -10,5 +10,6 @@ func All() []lint.Definition {
 		NoHistory(),
 		NoLineReferences(),
 		Skills(),
+		SkillsIndex(),
 	}
 }

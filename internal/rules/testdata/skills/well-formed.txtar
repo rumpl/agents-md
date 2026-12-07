@@ -1,12 +1,10 @@
 Every skill directory holds a SKILL.md, or a plugin marker, whose front matter names the directory and carries a
-description no longer than the limit, and the index lists it.
+description no longer than the limit.
 
 -- .agents-md.yaml --
 rules:
   skills:
     max_description: 20
--- AGENTS.md --
-[good](.agents/skills/good/SKILL.md) [misnamed](.agents/skills/misnamed/SKILL.md)
 -- .agents/skills/good/SKILL.md --
 ---
 name: good
@@ -17,9 +15,9 @@ description: Does a thing.
 name: other
 description: "x"
 ---
--- .agents/skills/unlisted/SKILL.md --
+-- .agents/skills/undescribed/SKILL.md --
 ---
-name: unlisted
+name: undescribed
 ---
 -- .agents/skills/long/SKILL.md --
 ---
@@ -36,7 +34,4 @@ no front matter
 .agents/skills/empty: has neither SKILL.md nor a plugin marker [.claude-plugin] (skills)
 .agents/skills/long/SKILL.md: description of 30 characters, over 20 (skills)
 .agents/skills/misnamed/SKILL.md: name "other", want the directory name "misnamed" (skills)
-.agents/skills/unlisted/SKILL.md: no description (skills)
-AGENTS.md: does not list the skill broken (.agents/skills/broken/SKILL.md) (skills)
-AGENTS.md: does not list the skill long (.agents/skills/long/SKILL.md) (skills)
-AGENTS.md: does not list the skill unlisted (.agents/skills/unlisted/SKILL.md) (skills)
+.agents/skills/undescribed/SKILL.md: no description (skills)

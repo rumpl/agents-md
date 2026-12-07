@@ -2,13 +2,10 @@ A configured index that does not exist is reported once.
 
 -- .agents-md.yaml --
 rules:
-  skills:
+  skills-index:
     dir: skills
     index: CLAUDE.md
 -- skills/a/SKILL.md --
----
-name: a
-description: d
----
+-- skills/b/SKILL.md --
 -- want --
-CLAUDE.md: is missing; it lists the skills of skills (skills)
+CLAUDE.md: is missing; it lists the skills of skills (skills-index)

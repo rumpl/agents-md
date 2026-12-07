@@ -15,7 +15,8 @@ agents-md -list-rules
 | `links` | a relative link whose file, or heading anchor (GitHub slugs, numbered repeats, `<a name>`/`<a id>`), does not exist |
 | `no-history` | change-history annotations: which pull request added a line, progress markers, decision dates; version control holds history |
 | `no-line-references` | `file.go:42` citations of files in the tree, which go stale with the next edit; name the file and the symbol |
-| `skills` | a skill directory without a `SKILL.md` or a plugin marker, a `name` other than its directory, a missing or overlong `description`, or a skill the index does not list |
+| `skills` | a skill directory without a `SKILL.md` or a plugin marker, a `name` other than its directory, or a missing or overlong `description` |
+| `skills-index` | a skill the index document does not list by the path of its `SKILL.md` |
 
 No rule reads text inside fenced code blocks.
 
@@ -46,9 +47,12 @@ rules:
 
   skills:
     dir: .agents/skills
-    index: AGENTS.md                # must contain each skill's "<dir>/<name>/SKILL.md"; "" skips the check
     max_description: 1024
     plugin_markers: [.claude-plugin]
+
+  skills-index:
+    dir: .agents/skills
+    index: AGENTS.md                # must contain each skill's "<dir>/<name>/SKILL.md"
 ```
 
 An excluded document is still a valid link target: `links` resolves anchors in it, it just doesn't check the links it contains.
