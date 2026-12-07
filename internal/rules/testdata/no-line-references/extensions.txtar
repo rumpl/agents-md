@@ -1,0 +1,14 @@
+Configured extensions replace the defaults.
+
+-- .agents-md.yaml --
+rules:
+  no-line-references:
+    extensions: [.sh]
+-- main.go --
+package main
+-- util.sh --
+true
+-- a.md --
+See main.go:12 and util.sh:3.
+-- want --
+a.md:1: "util.sh:3" cites a line number; name the file and the symbol instead (no-line-references)

@@ -1,0 +1,11 @@
+Configured patterns replace the defaults.
+
+-- .agents-md.yaml --
+rules:
+  no-history:
+    patterns: ['\bweekly\b']
+-- a.md --
+Added by PR #12.
+Status refreshed weekly.
+-- want --
+a.md:2: "weekly" is change history; describe the present and leave the history to version control (no-history)

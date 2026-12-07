@@ -1,0 +1,18 @@
+# -config names a file other than .agents-md.yaml at the root.
+exec agents-md -config strict.yaml
+cmp stdout want
+
+# Without it, the root's .agents-md.yaml applies.
+! exec agents-md
+stdout 'no-line-references'
+
+-- .agents-md.yaml --
+-- strict.yaml --
+rules:
+  no-line-references:
+    enabled: false
+-- main.go --
+package main
+-- README.md --
+See main.go:3.
+-- want --

@@ -1,0 +1,8 @@
+# A clean tree prints nothing and exits zero.
+exec agents-md
+! stdout .
+! stderr .
+
+-- README.md --
+# Hi
+[self](#hi)

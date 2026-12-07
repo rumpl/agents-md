@@ -1,0 +1,24 @@
+# Problems print one per line on stdout and exit non-zero, with nothing on stderr.
+! exec agents-md repo
+cmp stdout want
+! stderr .
+
+# The root defaults to the working directory.
+cd repo
+! exec agents-md
+cmp stdout ../want
+
+-- repo/AGENTS.md --
+[x](missing.md)
+Added by PR #1.
+-- repo/design/e1-plan.md --
+Added by PR #2.
+-- repo/testdata/fixture.md --
+[x](missing.md)
+-- repo/.agents-md.yaml --
+rules:
+  no-history:
+    exclude: [design]
+-- want --
+AGENTS.md:1: link "missing.md": no such file or directory (links)
+AGENTS.md:2: "Added by PR #1" is change history; describe the present and leave the history to version control (no-history)

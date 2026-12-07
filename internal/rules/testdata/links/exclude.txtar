@@ -1,0 +1,13 @@
+An excluded document is not checked, but it stays a link target whose anchors resolve.
+
+-- .agents-md.yaml --
+rules:
+  links:
+    exclude: [design]
+-- a.md --
+[plan](design/b.md#plan) [nope](design/b.md#nope)
+-- design/b.md --
+# Plan
+[broken](nope.md)
+-- want --
+a.md:1: link "design/b.md#nope": design/b.md has no heading or anchor "nope" (links)

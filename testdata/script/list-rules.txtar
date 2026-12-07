@@ -1,0 +1,6 @@
+# -list-rules prints every rule with its description.
+exec agents-md -list-rules
+stdout '^links +relative links'
+stdout '^no-history '
+stdout '^no-line-references '
+stdout '^skills '

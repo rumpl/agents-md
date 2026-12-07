@@ -1,0 +1,23 @@
+Relative links resolve to files that exist and to headings or anchors those files have. Links in fenced code,
+links with a scheme, directories and escaped paths are fine.
+
+-- AGENTS.md --
+# Agents
+[ok](docs/guide.md#set-up) [self](#agents) [dir](docs) [web](https://x.y/missing) [titled](docs/guide.md "Guide")
+[missing](docs/nope.md) [anchor](docs/guide.md#nope) [readme](README.md)
+[up](../outside.md) [escaped](docs/my%20file.md)
+```
+[in a fence](nope.md)
+```
+[ref]: docs/gone.md
+-- docs/guide.md --
+## Set up
+[back](../AGENTS.md#agents) [repeat](#set-up-1)
+## Set up
+-- docs/my file.md --
+-- want --
+AGENTS.md:3: link "docs/nope.md": no such file or directory (links)
+AGENTS.md:3: link "docs/guide.md#nope": docs/guide.md has no heading or anchor "nope" (links)
+AGENTS.md:3: link "README.md": no such file or directory (links)
+AGENTS.md:4: link "../outside.md": points outside the linted root (links)
+AGENTS.md:8: link "docs/gone.md": no such file or directory (links)

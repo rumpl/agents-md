@@ -1,0 +1,13 @@
+An empty index turns the listing check off.
+
+-- .agents-md.yaml --
+rules:
+  skills:
+    dir: skills
+    index: ""
+-- skills/a/SKILL.md --
+---
+name: a
+description: d
+---
+-- want --

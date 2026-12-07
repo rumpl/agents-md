@@ -1,0 +1,17 @@
+A line citation of a file of the tree, from the root or from the citing document, is reported. A citation of a file
+outside the tree, or inside fenced code, is not.
+
+-- main.go --
+package main
+-- docs/util.sh --
+true
+-- docs/a.md --
+See main.go:12 and `util.sh:3-5`.
+Upstream vendor/dep.go:40 is not ours.
+Name main.go and the symbol instead.
+```
+main.go:1
+```
+-- want --
+docs/a.md:1: "main.go:12" cites a line number; name the file and the symbol instead (no-line-references)
+docs/a.md:1: "`util.sh:3" cites a line number; name the file and the symbol instead (no-line-references)

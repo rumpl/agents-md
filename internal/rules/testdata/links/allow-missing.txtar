@@ -1,0 +1,18 @@
+A missing target is accepted when allow_missing or the ignore file named by allow_missing_from matches it, as in a
+Docker build context that leaves out what .dockerignore excludes.
+
+-- .agents-md.yaml --
+rules:
+  links:
+    allow_missing: [docs/gone.md]
+    allow_missing_from: .dockerignore
+-- .dockerignore --
+README.md
+.github
+!.github/workflows/kept.yml
+-- AGENTS.md --
+[readme](README.md) [ci](.github/workflows/ci.yml) [gone](docs/gone.md)
+[kept](.github/workflows/kept.yml) [nope](docs/nope.md)
+-- want --
+AGENTS.md:2: link ".github/workflows/kept.yml": no such file or directory (links)
+AGENTS.md:2: link "docs/nope.md": no such file or directory (links)

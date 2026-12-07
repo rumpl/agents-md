@@ -1,0 +1,25 @@
+The default patterns catch pull-request history, progress markers, decision dates and rulings, outside fenced code
+and excluded design records.
+
+-- .agents-md.yaml --
+rules:
+  no-history:
+    exclude: [design]
+-- a.md --
+Added by PR #12.
+Step one (done)
+We decided on 2024-01-02 to ship.
+Status refreshed weekly.
+Approved (Jane Doe, 2024-03-04).
+The PR template is fine; so is before the PR.
+```
+since PR #3
+```
+-- design/e1-plan.md --
+since PR #4
+-- want --
+a.md:1: "Added by PR #12" is change history; describe the present and leave the history to version control (no-history)
+a.md:2: "(done)" is change history; describe the present and leave the history to version control (no-history)
+a.md:3: "decided on 2024-01-02" is change history; describe the present and leave the history to version control (no-history)
+a.md:4: "Status refreshed" is change history; describe the present and leave the history to version control (no-history)
+a.md:5: "(Jane Doe, 2024-03-04)" is change history; describe the present and leave the history to version control (no-history)

@@ -1,0 +1,10 @@
+# A configuration the linter cannot use fails before any rule runs, on stderr.
+! exec agents-md
+! stdout .
+stderr 'agents-md: unknown rule nope'
+
+-- .agents-md.yaml --
+rules:
+  nope: {}
+-- README.md --
+[x](missing.md)
